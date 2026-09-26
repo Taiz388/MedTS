@@ -1,0 +1,13 @@
+mimic_root: /root/autodl-tmp/MIMIC-IV/mimic-iv-3.1
+note_root: /root/autodl-tmp/MIMIC-IV/note
+output_root: /root/autodl-tmp/MedTSdata
+
+hosp_dir: /root/autodl-tmp/MIMIC-IV/mimic-iv-3.1/hosp
+icu_dir: /root/autodl-tmp/MIMIC-IV/mimic-iv-3.1/icu
+
+intermediate_dir: /root/autodl-tmp/MedTSdata/intermediate
+processed_dir: /root/autodl-tmp/MedTSdata/processed
+jsonl_dir: /root/autodl-tmp/MedTSdata/static_jsonl
+interactive_dir: /root/autodl-tmp/MedTSdata/interactive_cases
+experience_dir: /root/autodl-tmp/MedTSdata/experience_bank
+reports_dir: /root/autodl-tmp/MedTSdata/reports

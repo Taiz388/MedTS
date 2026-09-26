@@ -1,0 +1,23 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-*/
+
+# Local data and outputs
+data/
+MedTSdata/
+outputs/
+results/
+reports/
+*.parquet
+*.duckdb
+*.db
+*.log
+
+# Large raw/derived artifacts
+*.csv
+*.csv.gz
+*.jsonl
+*.pdf

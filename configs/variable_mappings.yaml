@@ -1,0 +1,162 @@
+labs:
+  creatinine:
+    itemids: [50912]
+    source_table: labevents
+    unit: mg/dL
+  bun:
+    itemids: [51006]
+    source_table: labevents
+    unit: mg/dL
+  lactate:
+    itemids: [50813]
+    source_table: labevents
+    unit: mmol/L
+  ph:
+    itemids: [50820]
+    source_table: labevents
+    unit: pH
+  pao2:
+    itemids: [50821]
+    source_table: labevents
+    unit: mmHg
+  paco2:
+    itemids: [50818]
+    source_table: labevents
+    unit: mmHg
+  base_excess:
+    itemids: [50802]
+    source_table: labevents
+    unit: mEq/L
+  bicarbonate:
+    itemids: [50882]
+    source_table: labevents
+    unit: mEq/L
+  wbc:
+    itemids: [51300, 51301]
+    source_table: labevents
+    unit: K/uL
+  platelet:
+    itemids: [51265]
+    source_table: labevents
+    unit: K/uL
+  bilirubin:
+    itemids: [50885]
+    source_table: labevents
+    unit: mg/dL
+
+vitals:
+  heart_rate:
+    itemids: [220045]
+    source_table: chartevents
+    unit: bpm
+  map:
+    itemids: [220052, 220181]
+    source_table: chartevents
+    unit: mmHg
+  systolic_bp:
+    itemids: [220050, 220179]
+    source_table: chartevents
+    unit: mmHg
+  diastolic_bp:
+    itemids: [220051, 220180]
+    source_table: chartevents
+    unit: mmHg
+  respiratory_rate:
+    itemids: [220210, 224690]
+    source_table: chartevents
+    unit: insp/min
+  spo2:
+    itemids: [220277]
+    source_table: chartevents
+    unit: percent
+  temperature:
+    itemids: [223761, 223762]
+    source_table: chartevents
+    unit: F_or_C
+  fio2:
+    itemids: [223835]
+    source_table: chartevents
+    unit: fraction_or_percent
+  peep:
+    itemids: [220339, 224700]
+    source_table: chartevents
+    unit: cmH2O
+
+outputs:
+  urine_output:
+    itemids: [226559, 226566, 226627, 226631, 227489]
+    source_table: outputevents
+    unit: mL
+
+medications:
+  norepinephrine:
+    itemids: [221906]
+    source_table: inputevents
+    category: vasopressor
+  epinephrine:
+    itemids: [221289, 229617]
+    source_table: inputevents
+    category: vasopressor
+  phenylephrine:
+    itemids: [221749, 229630, 229632]
+    source_table: inputevents
+    category: vasopressor
+  dopamine:
+    itemids: [221662]
+    source_table: inputevents
+    category: vasopressor
+  vasopressin:
+    itemids: [222315]
+    source_table: inputevents
+    category: vasopressor
+
+procedures:
+  intubation:
+    itemids: [224385]
+    source_table: procedureevents
+  invasive_ventilation:
+    itemids: [225792]
+    source_table: procedureevents
+  noninvasive_ventilation:
+    itemids: [225794]
+    source_table: procedureevents
+  hemodialysis:
+    itemids: [225441]
+    source_table: procedureevents
+  crrt:
+    itemids: [225802, 225803, 225809]
+    source_table: procedureevents
+
+text_keywords:
+  antibiotics:
+    tables: [prescriptions, emar, pharmacy]
+    patterns:
+      - vancomycin
+      - cefepime
+      - ceftriaxone
+      - piperacillin
+      - tazobactam
+      - meropenem
+      - levofloxacin
+      - ciprofloxacin
+      - metronidazole
+      - azithromycin
+      - linezolid
+  nephrotoxic:
+    tables: [prescriptions, emar, pharmacy]
+    patterns:
+      - vancomycin
+      - gentamicin
+      - tobramycin
+      - amikacin
+      - amphotericin
+      - contrast
+      - tacrolimus
+      - cyclosporine
+  fluids:
+    tables: [inputevents]
+    patterns:
+      - saline
+      - lactated ringers
+      - crystalloid
+      - bolus

@@ -1,0 +1,38 @@
+﻿[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medts-agentbench"
+version = "0.1.0"
+description = "MedTSBench and MedTSAgent for clinical time-series agent benchmarking"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "MedTS-AgentBench Team"}]
+dependencies = [
+  "duckdb>=1.0.0",
+  "pyyaml>=6.0.0",
+  "numpy>=1.24.0",
+  "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+inference = [
+  "torch",
+  "transformers>=4.51.0",
+  "accelerate>=0.30.0",
+  "safetensors>=0.4.3",
+  "sentencepiece>=0.2.0",
+  "protobuf>=4.25.0",
+]
+quant = [
+  "bitsandbytes>=0.43.0",
+]
+
+[project.scripts]
+medts = "medtsbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["medtsbench*"]
+

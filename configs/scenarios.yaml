@@ -1,0 +1,98 @@
+global:
+  adult_age_min: 18
+  export:
+    selection_mode: all_eligible
+    target_cases_per_disease: null
+    require_core_evidence: true
+    balance_positive_negative: false
+    scenario_filters:
+      AKI:
+        min_gold_evidence: 10
+        min_strong_evidence: 5
+        core_rule: creatinine_and_urine_output_and_map_and_bun
+      Shock:
+        min_gold_evidence: 9
+        min_strong_evidence: 4
+        core_rule: map_and_lactate_and_heart_rate_and_creatinine
+      Respiratory_Failure:
+        min_gold_evidence: 5
+        min_strong_evidence: 4
+        core_rule: spo2_and_respiratory_rate_and_fio2_or_abg
+      Sepsis_Deterioration:
+        min_gold_evidence: 6
+        min_strong_evidence: 5
+        core_rule: temperature_and_lactate_and_map_and_creatinine_and_platelet
+  patient_split:
+    train: 0.60
+    validation: 0.10
+    test_public: 0.15
+    test_hidden: 0.15
+  max_cases_per_stay_per_scenario: 2
+  default_event_limit_for_json: 250
+  random_seed: 20260617
+
+scenarios:
+  AKI:
+    current_times: [24, 48]
+    horizons: [24]
+    min_icu_length_hours: 48
+    exclude_prior_event: true
+    positive_case_cap: null
+    negative_case_ratio: 2.0
+    min_required_variables:
+      any_of: [creatinine, urine_output]
+    tool_budget: 6
+    key_tools:
+      - get_labs: [creatinine, bun]
+      - get_outputs: [urine_output]
+      - get_vitals: [map, heart_rate]
+      - get_meds: [vasopressor, nephrotoxic]
+
+  Shock:
+    current_times: [12, 24, 36]
+    horizons: [12, 24]
+    min_icu_length_hours: 36
+    exclude_prior_event: true
+    positive_case_cap: null
+    negative_case_ratio: 2.0
+    min_required_variables:
+      any_of: [map, systolic_bp, heart_rate]
+    tool_budget: 6
+    key_tools:
+      - get_vitals: [map, heart_rate]
+      - get_labs: [lactate, ph]
+      - get_meds: [vasopressor]
+      - get_fluids: [crystalloid]
+
+  Respiratory_Failure:
+    current_times: [12, 24]
+    horizons: [12, 24]
+    min_icu_length_hours: 36
+    exclude_prior_event: true
+    positive_case_cap: null
+    negative_case_ratio: 2.0
+    min_required_variables:
+      any_of: [spo2, respiratory_rate]
+    tool_budget: 7
+    key_tools:
+      - get_vitals: [spo2, respiratory_rate]
+      - get_labs: [pao2, paco2, ph]
+      - get_respiratory_support: [fio2, peep, ventilation]
+      - get_procedures: [intubation, invasive_ventilation]
+
+  Sepsis_Deterioration:
+    current_times: [24, 48]
+    horizons: [24]
+    min_icu_length_hours: 48
+    exclude_prior_event: false
+    positive_case_cap: null
+    negative_case_ratio: 2.0
+    min_required_variables:
+      any_of: [temperature, wbc, map, heart_rate]
+    tool_budget: 9
+    key_tools:
+      - get_vitals: [temperature, map, heart_rate, respiratory_rate]
+      - get_labs: [wbc, lactate, creatinine, platelet, bilirubin]
+      - get_meds: [antibiotic, vasopressor]
+      - get_microbiology: [culture]
+      - calculate_score: [sofa_proxy]
